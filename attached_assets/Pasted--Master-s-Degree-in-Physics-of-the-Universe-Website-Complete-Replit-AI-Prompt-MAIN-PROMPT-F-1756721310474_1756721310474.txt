@@ -1,0 +1,158 @@
+# Master's Degree in Physics of the Universe Website - Complete Replit AI Prompt
+
+## MAIN PROMPT FOR REPLIT AI
+
+"Create a modern, responsive university master's degree program website using React.js. The site should have a fixed left sidebar navigation menu with each menu item representing a separate page/section. The design should be professional, modern, and follow contemporary university website standards. Use a blue and white color scheme, smooth animations, and ensure full responsiveness across all devices."
+
+## SITE STRUCTURE AND EXACT CONTENT
+
+### Main Title
+**Master's Degree in Physics of the Universe: Cosmology, Astrophysics, Particles and Astroparticles**
+
+### Left Menu Items (Each as a separate page)
+
+#### 1. Home (Inicio)
+```
+The 20th century was the century of Particle Physics and the discovery of the Higgs Boson in 2012 represented its culmination, completing the Standard Model of fundamental particles and their interactions. The in-depth understanding of this theory, as well as the numerous clues of physics beyond this Model (dark matter, dark energy, neutrino oscillations) are the challenges of the 21st century. Between the two centuries lies the birth and development of Astroparticle Physics, which seeks answers to these questions at the intersection of Particle Physics, Cosmology and Astrophysics. The first joint detection of gravitational waves and gamma rays in 2017, two "messengers" from the same astrophysical event, has represented a new milestone in Astroparticle Physics, heralding a bright future for the development of so-called "multi-messenger astrophysics."
+
+The progress in these disciplines has increased their deep interconnections and suggests synergy between specialists and the stimulation of transversal researcher profiles that allow addressing the mentioned challenges. Aragon has leading researchers, scientific groups of excellence and unique installations in the field of Cosmology, Astrophysics, Astronomy, Astroparticles and Particle Physics, internationally recognized. The Center for Astroparticles and High Energy Physics (CAPA) of the University of Zaragoza has been conceived as a common framework for this type of research and specialized training. Other centers and institutions established in Aragon, such as the Center for Studies of Physics of the Cosmos of Aragon (CEFCA), the Canfranc Underground Laboratory (LSC), or the Pedro Pascual Science Center of Benasque (CCBPP), form a particular map, international reference of this domain of physics. In this environment, the Master's in Physics of the Universe is framed.
+
+The Master's in Physics of the Universe: Cosmology, Astrophysics, Particles and Astroparticles, is one of the reference Master's degrees of the University of Zaragoza (90 ECTS). It is aimed at those graduates or licentiates who want to specialize in the study of Cosmology, Astrophysics, Astronomy, Astroparticles and Particle Physics, both in a theoretical-phenomenological orientation, as well as experimental or technological.
+
+The Master's is coordinated by the Center for Astroparticles and High Energy Physics (CAPA) and has the involvement of the Center for Studies of Physics of the Cosmos of Aragon (CEFCA) and the Canfranc Underground Laboratory (LSC).
+
+The proposal has a strong international vocation, with teaching in both English and Spanish. It aims to open borders to UZ students, facilitating exchanges and practical stays.
+
+What does it offer?
+The recommended access profile is training in Physics, although other qualifications in scientific-technical areas are not excluded. More specifically:
+
+1. Direct access with 240 credits of training in a Physics degree.
+2. Students who also accredit at least 180 credits of training in Physics may access. The Quality Assurance Commission could propose, according to each particular case, the completion of training complements.
+3. Students from related qualifications (degree/bachelor's in Mathematics or engineering) may access under the conditions of points 1) and 2).
+4. The Quality Assurance Commission will study and decide on other proposals individually.
+
+Students must prove that they have a sufficient level of knowledge of the Spanish language or mastery of English equivalent to B2 that allows them adequate follow-up of the teachings. In the absence of official accreditation, this capacity may be verified with an own test.
+```
+
+#### 2. Presentation (Presentación)
+```
+Access
+Those who meet any of the following requirements may request access to official university master's studies:
+
+a) Be in possession of an official Spanish undergraduate university degree or another Spanish University Master's degree.
+b) Be in possession of an official Spanish university degree obtained according to study plans prior to the current organization of university education: Graduate, Architect, Engineer, Diplomat, Technical Architect or Technical Engineer.
+c) Be in possession of a foreign higher education degree homologated to an official Spanish university degree or declared equivalent to the academic level of Bachelor's or University Master's by the Ministry of Education and Professional Training.
+d) Be in possession of a Bachelor's or Master's level degree issued by universities and higher education institutions from an EHEA country, which in that country allows access to Master's studies.
+e) Be in possession of a foreign higher education degree obtained in an educational system that is not part of the EHEA that is equivalent to a Bachelor's degree, without the need for its homologation or declaration of equivalence, but that has obtained the corresponding "access authorization" resolution to official University Master's teachings from the University of Zaragoza, after verification by the same of the level of training that said degree implies, provided that in the country where the degree has been issued it allows access to university postgraduate level studies.
+f) Likewise, people who in the previous academic year are studying an official undergraduate degree of the Spanish University System [SUE], are enrolled in all the credits necessary to finish their studies in that year and have a maximum of 9 ECTS credits and the Final Degree Project remaining to finish their studies may access.
+
+Admission
+In addition to meeting the general access requirements, applicants must meet the specific admission requirements required in their case, which appear in the verification report of each University Master's.
+
+The Verification Report is available in the left side Menu of this page, in the Quality → Documents → Verification report section.
+
+Language requirements
+When the University Master's is taught in Spanish and the mother tongue is not Spanish, documentation must be provided that accredits a sufficient level of knowledge of the Spanish language that allows adequate follow-up of the teachings, which may be subject to verification through interview. When the requested Master's requires in its verification report knowledge of a specific level of the Spanish language, according to the Common European Framework of Reference for Languages (CEFR), that level must be accredited.
+
+In those University Master's that are taught totally or partially in languages other than Spanish, applicants must provide the supporting documents for the level of knowledge of the languages that the Master's requires in its verification report.
+
+The admission application will be submitted via internet:
+http://www.unizar.es → Virtual secretariat → Admission application
+
+The allocation of places will be carried out at the center based on the academic documentation provided by the applicant.
+
+The lists are published on the official bulletin board of the University of Zaragoza [sede.unizar.es]
+
+Precedence of applications
+In each of the admission phases, the enrollment priority of those who prove to be in possession of the official degree that gives them access to the University Master's will be guaranteed, so in the admission lists, graduates will appear ordered ahead of those who access with studies of Bachelor's degree from the Spanish University System, having pending to overcome a maximum of 9 ECTS and the Final Degree Project.
+
+Against non-admission, an appeal may be filed before the Rector.
+
+Enrollment will be carried out via the Internet, following the indications found at:
+http://www.unizar.es → Virtual secretariat
+
+More information about access and admission
+```
+
+#### 3. Competencies (Competencias)
+```
+BASIC COMPETENCIES
+CB6 – Possess and understand knowledge that provides a basis or opportunity to be original in the development and/or application of ideas, often in a research context.
+CB7 – That students know how to apply the acquired knowledge and their problem-solving capacity in new or little-known environments within broader (or multidisciplinary) contexts related to their area of study.
+CB8 – That students are able to integrate knowledge and face the complexity of formulating judgments from information that, being incomplete or limited, includes reflections on social and ethical responsibilities linked to the application of their knowledge and judgments.
+CB9 – That students know how to communicate their conclusions and the ultimate knowledge and reasons that support them to specialized and non-specialized audiences in a clear and unambiguous way.
+CB10 – That students possess the learning skills that allow them to continue studying in a way that will have to be largely self-directed or autonomous.
+
+GENERAL COMPETENCIES
+CG01 – Acquire a high degree of scientific and technical training that allows them to contribute to the development of science and technology.
+CG02 – That they are able to understand scientific-technical reports and articles, assess their relevance and synthesize their content.
+CG03 – That they are able to write rigorously all types of scientific and technical documents.
+CG04 – That they are able to pose and solve complex problems in a creative and rigorous way, applying their knowledge to other fields.
+CG05 – That they can organize, plan and carry out scientific-technical work autonomously.
+CG06 – That they acquire skills in the use of Information and Communication Technologies (ICTs) to express, communicate and disseminate ideas and results.
+
+TRANSVERSAL COMPETENCIES
+CT01 – That they learn to search and manage information: bibliographic resources, databases and other digital resources.
+CT02 – That they know how to integrate and work in work teams: plan and distribute tasks, take initiatives, assume responsibilities, or participate in debates, collaborating actively in common objectives.
+CT03 – Be able to develop their professional activity with social and ethical responsibility, following principles of universal character based on the value of the person, fundamental rights, equal opportunities and the values of a culture of peace and democratic values.
+
+SPECIFIC COMPETENCIES
+CE01 – That they are able to initiate a Doctoral Thesis in the fields of Cosmology, Astrophysics, Particles and Astroparticles.
+CE02 – That they are able to integrate as qualified researchers or technicians in research teams in the fields of Cosmology, Astrophysics, Particles and Astroparticles.
+CE03 – That they learn to use computer modeling, simulation and data analysis techniques and tools most common in the fields of the Degree.
+CE04 – That they know how to analyze, treat and interpret experimental data obtained in experiments in the fields of the Degree.
+CE05 – That they are able to face problems and theoretical developments in the fields of the Degree.
+CE06 – That they learn to handle the instruments and experimental methods used in the field of the Degree.
+CE07 – That they are able to develop and work collaboratively on software projects related to the theme of the Degree.
+CE08 – That they are able to delve into a research topic and know the most recent advances and current research lines in the fields of Cosmology, Astrophysics, Particles and Astroparticles.
+```
+
+#### 4. Study Plan (Plan de Estudios)
+```
+The study plan combines theoretical, experimental and instrumental knowledge, necessary for the training of scientists and technologists in fields such as High Energy Physics, Cosmology, Astronomy, Astrophysics and Astroparticle Physics, as well as the necessary instruments for these investigations. It adapts not only to student preferences but also to their experience and prior training from Physics, Mathematics or Engineering degrees.
+
+The mandatory subjects aim to provide the student with a set of knowledge and tools essential to approach the field of research in the lines proposed by the Master's. The elective subjects allow the student to enter cutting-edge research fields today from the hand of experts of recognized prestige in areas such as gravitation, cosmology, dark matter and energy, neutrinos, standard model phenomenology, galaxy formation and evolution, stellar physics, observational astrophysics, instrumentation, etc. Both the Master's Final Project and external practices and other activities involve real immersion in research.
+
+The external internship program is one of the strengths of the Master's and its importance is reflected in the structure of the degree itself: a) assigning 12 mandatory ECTS to external practices, and b) adapting the temporal distribution of subjects. The 12 ECTS of mandatory external practices (about 300 hours, 8 weeks full-time) together with the 18 ECTS of the TFM (about 12 weeks full-time) imply more than 5 months of immersion in a real work environment in which the professional career as a technologist or researcher effectively begins. The Master's Final Project involves carrying out personal research work, directed and tutored, but where the student is responsible. They must be able to face the resolution of a problem within the chosen research line with certain autonomy and independence, within a work team. The student thus begins their professional career in scientific research and technology, integrating into an existing research group.
+
+The study plan consists of 90 ECTS distributed as follows:
+- 12 mandatory ECTS (2 subjects of 6 ECTS each)
+- 48 elective ECTS (8 subjects of 6 ECTS each to choose from a total offer of 16 subjects)
+- 12 ECTS of external practices (of which 4 ECTS can optionally be taken in complementary activities, such as attendance at schools, congresses...)
+- 18 ECTS of Master's Final Project
+
+SUBJECT | COURSE | ECTS | CHARACTER |
+Mandatory module |
+Current topics | Current topics in cosmology, astrophysics and particle physics | 6 | mandatory
+Mathematical and computational methods | Mathematical and computational methods in cosmology, astrophysics and particle physics | 6 | mandatory
+Master's Final Project module |
+Master's Final Project | Master's Final Project | 18 | mandatory
+External practices module |
+External practices | External practices and complementary activities | 12 | mandatory
+Electives module |
+Cosmology and relativity | Cosmology I: the early universe | 6 | elective
+| Cosmology II: structure formation in the universe | 6 | elective
+| General relativity and gravitational waves | 6 | elective
+Astrophysics | Observational astrophysics | 6 | elective
+| Stellar astrophysics | 6 | elective
+| Extragalactic astrophysics | 6 | elective
+Particle physics | Quantum field theory | 6 | elective
+| Electrodynamics: radiation and matter interaction | 6 | elective
+| Theory and phenomenology of the Standard Model of particle physics | 6 | elective
+| Particle physics beyond the Standard Model | 6 | elective
+Astroparticle physics | Astroparticle physics I: gamma rays, neutrinos and cosmic rays | 6 | elective
+| Astroparticle physics II: the dark universe | 6 | elective
+Instrumental techniques | Low radioactive background techniques | 6 | elective
+| Physics and engineering of particle detectors | 6 | elective
+| Advanced instrumentation for astronomy and particle physics experiments | 6 | elective
+
+The 60 ECTS corresponding to subjects will be taught from September to June, distributed in two semesters. Although the TFM may be presented in any of the 3 calls provided by the UZ, the months from June to December are freed from classes to be able to carry out full-time stays in practices and the TFM.
+```
+
+#### 5. Faculty (Profesorado)
+```
+A good number of professors and researchers from different areas of knowledge of the University of Zaragoza, the Canfranc Underground Laboratory and the Center for Studies of Physics of the Cosmos of Aragon participate in teaching or directing TFMs, practices and other activities. This is faculty of great excellence both at the teaching and research level.
+
+At the teaching level, these professors have years of experience in undergraduate, master's and doctoral studies modalities, being responsible for numerous subjects taught in the Faculty of Sciences, as well as directing final degree projects, final master's projects and doctoral theses. In a commitment to quality, the UZ professors involved in this project participate in Quality Evaluation and Quality Assurance Commissions for different degrees of the Faculty. Students generally have a very positive evaluation of the teaching staff.
+
+There is also great concern for teaching and teaching innovation, which is why teaching training activities have been carried out, and teaching innovation projects have been coordinated and participated in, which has been reflected in teaching publications and presentations at conferences. The dissemination of research results has also occupied part of the time of these teachers in activities proposed by the Faculty of Sciences such as the "Immersion Week
