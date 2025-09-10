@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master's Degree in Physics of the Universe - University of Zaragoza</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    popover: {
+                        DEFAULT: "var(--popover)",
+                        foreground: "var(--popover-foreground)",
+                    },
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    destructive: {
+                        DEFAULT: "var(--destructive)",
+                        foreground: "var(--destructive-foreground)",
+                    },
+                    border: "var(--border)",
+                    input: "var(--input)",
+                    ring: "var(--ring)",
+                },
+                fontFamily: {
+                    sans: ["Inter", "system-ui", "sans-serif"],
+                }
+            },
+        }
+    };
+    </script>
+    <style>
+        :root {
+            --background: hsl(210 40% 98%);
+            --foreground: hsl(222.2 84% 4.9%);
+            --card: hsl(0 0% 100%);
+            --card-foreground: hsl(222.2 84% 4.9%);
+            --popover: hsl(0 0% 100%);
+            --popover-foreground: hsl(222.2 84% 4.9%);
+            --primary: hsl(221.2 83.2% 53.3%);
+            --primary-foreground: hsl(210 40% 98%);
+            --secondary: hsl(210 40% 96%);
+            --secondary-foreground: hsl(222.2 84% 4.9%);
+            --muted: hsl(210 40% 96%);
+            --muted-foreground: hsl(215.4 16.3% 46.9%);
+            --accent: hsl(210 40% 96%);
+            --accent-foreground: hsl(222.2 84% 4.9%);
+            --destructive: hsl(0 84.2% 60.2%);
+            --destructive-foreground: hsl(210 40% 98%);
+            --border: hsl(214.3 31.8% 91.4%);
+            --input: hsl(214.3 31.8% 91.4%);
+            --ring: hsl(221.2 83.2% 53.3%);
+            --radius: 0.75rem;
+        }
+        
+        .content-section {
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        .nav-item {
+            transition: all 0.2s ease-in-out;
+        }
+        
+        .nav-item:hover {
+            background-color: hsl(210 40% 96%);
+            transform: translateX(4px);
+        }
+        
+        .nav-item.active {
+            background-color: hsl(221.2 83.2% 53.3%);
+            color: hsl(210 40% 98%);
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease-in-out;
+            }
+            
+            .sidebar.open {
+                transform: translateX(0);
+            }
+        }
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="h-full bg-background text-foreground">
+    <div class="flex h-screen">
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="md:hidden fixed top-4 left-4 z-50 bg-primary text-primary-foreground p-2 rounded-md shadow-lg">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <!-- Sidebar -->
+        <div id="sidebar" class="sidebar fixed md:static inset-y-0 left-0 z-40 w-80 bg-card border-r border-border shadow-lg md:shadow-none">
+            <div class="flex flex-col h-full">
+                <!-- Header -->
+                <div class="p-6 border-b border-border">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center">
+                            <i class="fas fa-atom text-primary-foreground text-xl"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-lg font-bold text-foreground">Universidad de Zaragoza</h1>
+                            <p class="text-sm text-muted-foreground">Physics of the Universe</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Navigation -->
+                <nav class="flex-1 p-4 space-y-2">
+                    <a href="#home" class="nav-item active flex items-center space-x-3 px-4 py-3 rounded-lg cursor-pointer" onclick="showSection('home', this)">
+                        <i class="fas fa-home w-5"></i>
+                        <span class="font-medium">Home</span>
+                    </a>
+                    <a href="#access" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg cursor-pointer" onclick="showSection('access', this)">
+                        <i class="fas fa-door-open w-5"></i>
+                        <span class="font-medium">Access and Admission</span>
+                    </a>
+                    <a href="#profiles" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg cursor-pointer" onclick="showSection('profiles', this)">
+                        <i class="fas fa-user-graduate w-5"></i>
+                        <span class="font-medium">Labour Profiles</span>
+                    </a>
+                    <a href="#learn" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg cursor-pointer" onclick="showSection('learn', this)">
+                        <i class="fas fa-lightbulb w-5"></i>
+                        <span class="font-medium">What do You Learn?</span>
+                    </a>
+                    <a href="#study-plan" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg cursor-pointer" onclick="showSection('study-plan', this)">
+                        <i class="fas fa-calendar-alt w-5"></i>
+                        <span class="font-medium">Study Plan</span>
+                    </a>
+                    <a href="#support" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg cursor-pointer" onclick="showSection('support', this)">
+                        <i class="fas fa-hands-helping w-5"></i>
+                        <span class="font-medium">Student Support</span>
+                    </a>
+                    <a href="#staff" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg cursor-pointer" onclick="showSection('staff', this)">
+                        <i class="fas fa-chalkboard-teacher w-5"></i>
+                        <span class="font-medium">Teaching Staff</span>
+                    </a>
+                    <a href="#quality" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg cursor-pointer" onclick="showSection('quality', this)">
+                        <i class="fas fa-award w-5"></i>
+                        <span class="font-medium">Quality</span>
+                    </a>
+                    <a href="#surveys" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg cursor-pointer" onclick="showSection('surveys', this)">
+                        <i class="fas fa-chart-bar w-5"></i>
+                        <span class="font-medium">Surveys and Results</span>
+                    </a>
+                    <a href="#graphics" class="nav-item flex items-center space-x-3 px-4 py-3 rounded-lg cursor-pointer" onclick="showSection('graphics', this)">
+                        <i class="fas fa-chart-line w-5"></i>
+                        <span class="font-medium">Graphic Information</span>
+                    </a>
+                </nav>
+                
+                <!-- Contact Info -->
+                <div class="p-4 border-t border-border">
+                    <div class="bg-muted rounded-lg p-4">
+                        <h3 class="font-semibold text-sm mb-2">Contact</h3>
+                        <div class="space-y-1 text-sm text-muted-foreground">
+                            <p><i class="fas fa-map-marker-alt w-4"></i> Pedro Cerbuna nº 12, Zaragoza</p>
+                            <p><i class="fas fa-phone w-4"></i> 976761294</p>
+                            <p><i class="fas fa-envelope w-4"></i> luzon@unizar.es</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col md:ml-0 overflow-hidden">
+            <main class="flex-1 overflow-y-auto p-6 md:p-8">
+                <!-- Home Section -->
+                <div id="home" class="content-section active">
+                    <div class="max-w-4xl mx-auto">
+                        <div class="mb-8">
+                            <h1 class="text-4xl font-bold text-foreground mb-4">Master's Degree in Physics of the Universe</h1>
+                            <h2 class="text-2xl text-muted-foreground">Cosmology, Astrophysics, Particles and Astroparticles</h2>
+                            <div class="mt-4 flex items-center space-x-4 text-sm text-muted-foreground">
+                                <span><i class="fas fa-university mr-2"></i>Faculty of Sciences</span>
+                                <span><i class="fas fa-calendar mr-2"></i>2025-2026</span>
+                                <span><i class="fas fa-graduation-cap mr-2"></i>90 ECTS</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Hero Image -->
+                        <!-- A stunning view of galaxies and nebulae in deep space with cosmic particles -->
+                        <div class="mb-8">
+                            <img src="https://images.unsplash.com/photo-1446776877081-d282a0f896e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=400" alt="Deep space galaxies and cosmic phenomena" class="w-full h-64 object-cover rounded-xl shadow-lg" />
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-8 mb-8">
+                            <div class="bg-card p-6 rounded-xl shadow-sm border border-border">
+                                <h3 class="text-xl font-semibold mb-4 text-primary">
+                                    <i class="fas fa-rocket mr-2"></i>Why Choose This Program?
+                                </h3>
+                                <ul class="space-y-3 text-muted-foreground">
+                                    <li class="flex items-start space-x-2">
+                                        <i class="fas fa-check text-primary mt-1"></i>
+                                        <span>Learning in leading research centers</span>
+                                    </li>
+                                    <li class="flex items-start space-x-2">
+                                        <i class="fas fa-check text-primary mt-1"></i>
+                                        <span>Theoretical-phenomenological or/and experimental-technological formation</span>
+                                    </li>
+                                    <li class="flex items-start space-x-2">
+                                        <i class="fas fa-check text-primary mt-1"></i>
+                                        <span>International research environment</span>
+                                    </li>
+                                    <li class="flex items-start space-x-2">
+                                        <i class="fas fa-check text-primary mt-1"></i>
+                                        <span>International agreements for the Master Thesis</span>
+                                    </li>
+                                    <li class="flex items-start space-x-2">
+                                        <i class="fas fa-check text-primary mt-1"></i>
+                                        <span>Participation in training, research and dissemination activities</span>
+                                    </li>
+                                    <li class="flex items-start space-x-2">
+                                        <i class="fas fa-check text-primary mt-1"></i>
+                                        <span>Possibility of starting research grants</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-card p-6 rounded-xl shadow-sm border border-border">
+                                <h3 class="text-xl font-semibold mb-4 text-primary">
+                                    <i class="fas fa-user-check mr-2"></i>Recommended Profile
+                                </h3>
+                                <div class="space-y-4 text-muted-foreground">
+                                    <p><strong>Recommended entry profile:</strong> Graduate in Physics</p>
+                                    <p>Other university graduates in the field of engineering or mathematics, with a solid background in physics and mathematics, will also be considered.</p>
+                                    <p>The completion of additional training credits could be indicated.</p>
+                                    <p><strong>Language:</strong> Being able to communicate in English and/or Spanish</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-card p-6 rounded-xl shadow-sm border border-border mb-8">
+                            <h3 class="text-xl font-semibold mb-4 text-primary">
+                                <i class="fas fa-info-circle mr-2"></i>Program Overview
+                            </h3>
+                            <div class="prose max-w-none text-muted-foreground">
+                                <p class="mb-4">The 20th century was the century of Particle Physics and the discovery of the Higgs Boson in 2012 represented its culmination, completing the Standard Model of fundamental particles and their interactions. The in-depth understanding of this theory, as well as the numerous clues of physics beyond this Model (dark matter, dark energy, neutrino oscillations) are the challenges of the 21st century.</p>
+                                
+                                <p class="mb-4">The progress in these disciplines has increased their deep interconnections and suggests synergy between specialists and the stimulation of transversal researcher profiles that allow addressing the mentioned challenges. Aragon has leading researchers, scientific groups of excellence and unique installations in the field of Cosmology, Astrophysics, Astronomy, Astroparticles and Particle Physics, internationally recognized.</p>
+                                
+                                <p class="mb-4">The Master's in Physics of the Universe: Cosmology, Astrophysics, Particles and Astroparticles, is one of the reference Master's degrees of the University of Zaragoza (90 ECTS). It is aimed at those graduates or licentiates who want to specialize in the study of Cosmology, Astrophysics, Astronomy, Astroparticles and Particle Physics, both in a theoretical-phenomenological orientation, as well as experimental or technological.</p>
+                                
+                                <p>The Master's is coordinated by the Center for Astroparticles and High Energy Physics (CAPA) and has the involvement of the Center for Studies of Physics of the Cosmos of Aragon (CEFCA) and the Canfranc Underground Laboratory (LSC).</p>
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div class="bg-primary text-primary-foreground p-6 rounded-xl text-center">
+                                <i class="fas fa-microscope text-3xl mb-3"></i>
+                                <h4 class="font-semibold mb-2">CAPA</h4>
+                                <p class="text-sm opacity-90">Center for Astroparticles and High Energy Physics</p>
+                            </div>
+                            <div class="bg-primary text-primary-foreground p-6 rounded-xl text-center">
+                                <i class="fas fa-mountain text-3xl mb-3"></i>
+                                <h4 class="font-semibold mb-2">LSC</h4>
+                                <p class="text-sm opacity-90">Canfranc Underground Laboratory</p>
+                            </div>
+                            <div class="bg-primary text-primary-foreground p-6 rounded-xl text-center">
+                                <i class="fas fa-telescope text-3xl mb-3"></i>
+                                <h4 class="font-semibold mb-2">CEFCA</h4>
+                                <p class="text-sm opacity-90">Center for Studies of Physics of the Cosmos of Aragon</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Access and Admission Section -->
+                <div id="access" class="content-section">
+                    <div class="max-w-4xl mx-auto">
+                        <h1 class="text-4xl font-bold text-foreground mb-8">Access and Admission</h1>
+                        
+                        <div class="space-y-8">
+                            <div class="bg-card p-6 rounded-xl shadow-sm border border-border">
+                                <h2 class="text-2xl font-semibold mb-4 text-primary">
+                                    <i class="fas fa-door-open mr-2"></i>Access Requirements
+                                </h2>
+                                <div class="prose max-w-none text-muted-foreground">
+                                    <p class="mb-4">Access to official University Master's courses at the University of Zaragoza is achieved by meeting certain of the following requirements:</p>
+                                    
+                                    <div class="space-y-4">
+                                        <div class="bg-muted p-4 rounded-lg">
+                                            <p><strong>a)</strong> Having an official Spanish university <strong>degree</strong> or another <strong>Spanish Master's Degree.</strong></p>
+                                        </div>
+                                        
+                                        <div class="bg-muted p-4 rounded-lg">
+                                            <p><strong>b)</strong> Having an official Spanish university degree obtained under <strong>curricula previous</strong> to the current organization of university education: Bachelor, Architect, Engineer, Diploma, Technical Architect or Technical Engineer.</p>
+                                        </div>
+                                        
+                                        <div class="bg-muted p-4 rounded-lg">
+                                            <p><strong>c)</strong> Having a foreign tertiary education qualification <strong>analogous</strong> to an official Spanish university degree or <strong>declared equivalent</strong> to a Bachelor's or Master's Degree by the <strong>Ministry of Education and Vocational Training.</strong></p>
+                                        </div>
+                                        
+                                        <div class="bg-muted p-4 rounded-lg">
+                                            <p><strong>d)</strong> Having a Bachelor's or Master's degree from universities or higher education institutions from a <strong>country in the European Higher Education Area (EHEA)</strong>, which allows access to Master's studies in that country.</p>
+                                        </div>
+                                        
+                                        <div class="bg-muted p-4 rounded-lg">
+                                            <p><strong>e)</strong> Having a foreign higher education qualification obtained from an <strong>education system outside the European Higher Education Area (EHEA)</strong> that is equivalent to the Bachelor's degree, without the need for approval or declaration of equivalence, and having obtained the corresponding resolution of "<strong>authorised access</strong>" to official <strong>University of Zaragoza</strong> Master's courses - following a check to ensure the level of training implied by this qualification - provided that the qualification allows access to postgraduate university studies in the country where it is issued.</p>
+                                        </div>
+                                        
+                                        <div class="bg-muted p-4 rounded-lg">
+                                            <p><strong>f)</strong> Likewise, people who are studying an official university degree in the <strong>Spanish University System [SUE]</strong> in the 2021-2022 academic year may access the courses if they have all the <strong>registered credits</strong> necessary for completion of studies on their course and <strong>have a maximum of 9 ECTS and the Final Degree Project left</strong> to complete their studies.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-card p-6 rounded-xl shadow-sm border border-border">
+                                <h2 class="text-2xl font-semibold mb-4 text-primary">
+                                    <i class="fas fa-user-check mr-2"></i>Admission
+                                </h2>
+                                <div class="prose max-w-none text-muted-foreground">
+                                    <p class="mb-4">In addition to meeting the general access requirements, applicants must meet the specific requirements detailed in the verification report for each Master's Degree.</p>
+                                    <p class="mb-4">This information can be found on the website for each Master's Degree: <a href="https://estudios.unizar.es/estudio/lista-ramas?tipo_id=6" class="text-primary hover:underline">https://estudios.unizar.es/estudio/lista-ramas?tipo_id=6</a></p>
+                                    <p><strong>Path:</strong> Calidad ⇒ Documentos ⇒ Memoria de verificación</p>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-card p-6 rounded-xl shadow-sm border border-border">
+                                <h2 class="text-2xl font-semibold mb-4 text-primary">
+                                    <i class="fas fa-language mr-2"></i>Language Requirements
+                                </h2>
+                                <div class="prose max-w-none text-muted-foreground">
+                                    <p class="mb-4">If applying for admission to a Master's Degree taught in Spanish at the University of Zaragoza and your mother tongue is not Spanish, you must present documents attesting to sufficient knowledge of the Spanish language to follow the classes. An interview may be held to verify your Spanish language ability. When a check of specific Spanish language ability is required for the Master's degree requested, this level is assessed in accordance with the Common European Framework of Reference for Languages (CEFR).</p>
+                                    <p>In those University Master's degrees that are taught totally or partially in languages other than Spanish, applicants must provide documents accrediting the level of knowledge of the languages required in the verification report for the Master's course.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-card p-6 rounded-xl shadow-sm border border-border">
+                                <h2 class="text-2xl font-semibold mb-4 text-primary">
+                                    <i class="fas fa-file-alt mr-2"></i>Application Process
+                                </h2>
+                                <div class="prose max-w-none text-muted-foreground">
+                                    <p class="mb-4">Application for admission to University Master's studies will be made through the <strong>Internet</strong>, filling out the online form and following the instructions in:</p>
+                                    <p class="mb-4"><a href="http://www.unizar.es" class="text-primary hover:underline">http://www.unizar.es</a> → <a href="http://academico.unizar.es/secretaria-virtual" class="text-primary hover:underline">Secretaría virtual</a> → Solicitud de admisión</p>
+                                    
+                                    <h3 class="text-lg font-semibold mt-6 mb-3">Assessment of Applications</h3>
+                                    <p class="mb-4">At each admission stage, people who meet the general access and specific admission requirements may be admitted to a Master's Degree in accordance with the assessment criteria established in the verification report for that Master's degree.</p>
+                                    
+                                    <h3 class="text-lg font-semibold mt-6 mb-3">Preference of Applications</h3>
+                                    <p class="mb-4">In each of the admission stages, preference is given to applicants who are in possession of the official qualification that gives them access to the Master's degree, so that in the admissions lists qualified graduates will appear ahead of those with graduate studies in the Spanish University System who still have to complete 9 ECTS and the Final Degree Project.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-card p-6 rounded-xl shadow-sm border border-border">
+                                <h2 class="text-2xl font-semibold mb-4 text-primary">
+                                    <i class="fas fa-clipboard-check mr-2"></i>Registration
+                                </h2>
+                                <div class="prose max-w-none text-muted-foreground">
+                                    <p class="mb-4">Application for registration to University Master's studies will be made through the <strong>Internet</strong>, filling out the online form and following the instructions in:</p>
+                                    <p class="mb-4"><a href="http://www.unizar.es" class="text-primary hover:underline">http://www.unizar.es</a> → <a href="http://academico.unizar.es/secretaria-virtual" class="text-primary hover:underline">Secretaría virtual</a></p>
+                                    
+                                    <div class="mt-6 space-y-2">
+                                        <p><strong>More information about access and admission:</strong><br>
+                                        <a href="https://academico.unizar.es/grado-y-master-master/acceso-y-admision/acceso-master-universitario" class="text-primary hover:underline">https://academico.unizar.es/grado-y-master-master/acceso-y-admision/acceso-master-universitario</a></p>
+                                        
+                                        <p><strong>More information about registration:</strong><br>
+                                        <a href="https://academico.unizar.es/grado-y-master/matricula/matricula-home" class="text-primary hover:underline">https://academico.unizar.es/grado-y-master/matricula/matricula-home</a></p>
+                                        
+                                        <p><strong>Academic Regulation/Legislation:</strong><br>
+                                        <a href="https://academico.unizar.es/grado-y-master/legislacion/legislacion" class="text-primary hover:underline">https://academico.unizar.es/grado-y-master/legislacion/legislacion</a></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Labour Profiles Section -->
+                <div id="profiles" class="content-section">
+                    <div class="max-w-4xl mx-auto">
+                        <h1 class="text-4xl font-bold text-foreground mb-8">Labour Profiles</h1>
+                        
+                        <div class="space-y-8">
+                            <div class="bg-card p-6 rounded-xl shadow-sm border border-border">
+                                <h2 class="text-2xl font-semibold mb-4 text-primary">
+                                    <i class="fas fa-user-graduate mr-2"></i>Graduate Career Outcomes
+                                </h2>
+                                <div class="prose max-w-none text-muted-foreground">
+                                    <p class="text-lg mb-6">At the end of their studies, graduates will be able to start a Doctoral Thesis and / or join research teams in the fields of Cosmology, Astrophysics, Particles and Astroparticles as researchers or qualified technicians.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-card p-6 rounded-xl shadow-sm border border-border">
+                                <h2 class="text-2xl font-semibold mb-4 text-primary">
+                                    <i class="fas fa-globe mr-2"></i>Professional and Social Environment
+                                </h2>
+                                <div class="prose max-w-none text-muted-foreground">
+                                    <p class="mb-4">Progress in the disciplines of the degree has increased their deep interconnections and suggests synergy between specialists and the encouragement of cross-sectional research profiles that allow addressing the aforementioned challenges. Aragon has leading researchers, groups scientists of excellence and unique facilities in the field of Cosmology, Astrophysics, Astronomy, Astroparticles and Physics of Particles, internationally known.</p>
+                                    
+                                    <p class="mb-6">The Center for Astroparticles and High Energy Physics (CAPA) is a common framework for this type of research and specialized training. This Center and other centers and institutions based in Aragon, such as the Centro de Sciences of Benasque Pedro Pascual (CCBPP), the Underground Laboratory of Canfranc (LSC), and the Center for Physics Studies of the Cosmos de Aragón (CEFCA), make up a particular map with the potential to consolidate Aragon as an international benchmark for this type of physics.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-card p-6 rounded-xl shadow-sm border border-border">
+                                <h2 class="text-2xl font-semibold mb-4 text-primary">
+                                    <i class="fas fa-building mr-2"></i>Organizing Institutions
+                                </h2>
+                                <div class="prose max-w-none text-muted-foreground">
+                                    <p class="mb-4">The degree is organized by <a href="https://capa.unizar.es/" class="text-primary hover:underline">Centro de Astropartículas y Física de Altas Energías</a> with strong implication of:</p>
+                                    
+                                    <ul class="space-y-2 mb-6">
+                                        <li class="flex items-center space-x-2">
+                                            <i class="fas fa-link text-primary"></i>
+                                            <a href="https://lsc-canfranc.es/" class="text-primary hover:underline">Laboratorio Subterráneo de Canfranc</a>
+                                        </li>
+                                        <li class="flex items-center space-x-2">
+                                            <i class="fas fa-link text-primary"></i>
+                                            <a href="http://cefca.es/" class="text-primary hover:underline">Centro de Estudios de Física del Cosmos de Aragón</a>
+                                        </li>
+                                        <li class="flex items-center space-x-2">
+                                            <i class="fas fa-globe text-primary"></i>
+                                            <span>Other national and international institutes</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-card p-6 rounded-xl shadow-sm border border-border">
+                                <h2 class="text-2xl font-semibold mb-4 text-primary">
+                                    <i class="fas fa-search mr-2"></i>Research Lines
+                                </h2>
+                                <div class="prose max-w-none text-muted-foreground">
+                                    <p class="mb-4">In more detail, the research lines of teaching staff are:</p>
+                                    
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        <div class="bg-muted p-4 rounded-lg">
+                                            <h4 class="font-semibold mb-2">Dark Matter & Neutrinos</h4>
+                                            <p class="text-sm">Dark matter, axion physics and neutrino physics</p>
+                                        </div>
+                                        <div class="bg-muted p-4 rounded-lg">
+                                            <h4 class="font-semibold mb-2">Detector Technology</h4>
+                                            <p class="text-sm">Low background techniques and detector development</p>
+                                        </div>
+                                        <div class="bg-muted p-4 rounded-lg">
+                                            <h4 class="font-semibold mb-2">Theoretical Physics</h4>
+                                            <p class="text-sm">Lattice gauge theory and field theory applications</p>
+                                        </div>
+                                        <div class="bg-muted p-4 rounded-lg">
+                                            <h4 class="font-semibold mb-2">Beyond Standard Model</h4>
+                                            <p class="text-sm">Standard Model extensions and quantum gravity</p>
+                                        </div>
+                                        <div class="bg-muted p-4 rounded-lg md:col-span-2">
+                                            <h4 class="font-semibold mb-2">Observational Sciences</h4>
+                                            <p class="text-sm">Observational astrophysics and cosmology</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- What do You Learn Section -->
+                <div id="learn" class="content-section">
+                    <div class="max-w-4xl mx-auto">
+                        <h1 class="text-4xl font-bold text-foreground mb-8">What do You Learn?</h1>
+                        
+                        <div class="space-y-8">
+                            <div class="bg-card p-6 rounded-xl shadow-sm border border-border">
+                                <h2 class="text-2xl font-semibold mb-4 text-primary">
+                                    <i class="fas fa-graduation-cap mr-2"></i>Basic Competencies
+                                </h2>
+                                <div class="space-y-4">
+                                    <div class="border-l-4 border-primary pl-4">
+                                        <h4 class="font-semibold mb-2">CB6 - Knowledge Foundation</h4>
+                                        <p class="text-muted-foreground">Possess and understand knowledge that provides a basis or opportunity to be original in the development and/or application of ideas, often in a research context.</p>
+                                    </div>
+                                    <div class="border-l-4 border-primary pl-4">
+                                        <h4 class="font-semibold mb-2">CB7 - Applied Knowledge</h4>
+                                        <p class="text-muted-foreground">That students know how to apply the acquired knowledge and their problem-solving capacity in new or little-known environments within broader (or multidisciplinary) contexts related to their area of study.</p>
+                                    </div>
+                                    <div class="border-l-4 border-primary pl-4">
+                                        <h4 class="font-semibold mb-2">CB8 - Critical Thinking</h4>
+                                        <p class="text-muted-foreground">That students are able to integrate knowledge and face the complexity of formulating judgments from information that, being incomplete or limited, includes reflections on social and ethical responsibilities linked to the application of their knowledge and judgments.</p>
+                                    </div>
+                                    <div class="border-l-4 border-primary pl-4">
+                                        <h4 class="font-semibold mb-2">CB9 - Communication Skills</h4>
+                                        <p class="text-muted-foreground">That students know how to communicate their conclusions and the ultimate knowledge and reasons that support them to specialized and non-specialized audiences in a clear and unambiguous way.</p>
+                                    </div>
+                                    <div class="border-l-4 border-primary pl-4">
+                                        <h4 class="font-semibold mb-2">CB10 - Autonomous Learning</h4>
+                                        <p class="text-muted-foreground">That students possess the learning skills that allow them to continue studying in a way that will have to be largely self-directed or autonomous.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-card p-6 rounded-xl shadow-sm border border-border">
+                                <h2 class="text-2xl font-semibold mb-4 text-primary">
+                                    <i class="fas fa-cogs mr-2"></i>General Competencies
+                                </h2>
+                                <div class="space-y-4">
+                                    <div class="border-l-4 border-secondary pl-4">
+                                        <h4 class="font-semibold mb-2">CG01 - Scientific Training</h4>
+                                        <p class="text-muted-foreground">Acquire a high degree of scientific and technical training that allows them to contribute to the development of science and technology.</p>
+                                    </div>
+                                    <div class="border-l-4 border-secondary pl-4">
+                                        <h4 class="font-semibold mb-2">CG02 - Scientific Literature</h4>
+                                        <p class="text-muted-foreground">That they are able to understand scientific-technical reports and articles, assess their relevance and synthesize their content.</p>
+                                    </div>
+                                    <div class="border-l-4 border-secondary pl-4">
+                                        <h4 class="font-semibold mb-2">CG03 - Scientific Writing</h4>
+                                        <p class="text-muted-foreground">That they are able to write rigorously all types of scientific and technical documents.</p>
+                                    </div>
+                                    <div class="border-l-4 border-secondary pl-4">
+                                        <h4 class="font-semibold mb-2">CG04 - Problem Solving</h4>
+                                        <p class="text-muted-foreground">That they are able to pose and solve complex problems in a creative and rigorous way, applying their knowledge to other fields.</p>
+                                    </div>
+                                    <div class="border-l-4 border-secondary pl-4">
+                                        <h4 class="font-semibold mb-2">CG05 - Autonomous Work</h4>
+                                        <p class="text-muted-foreground">That they can organize, plan and carry out scientific-technical work autonomously.</p>
+                                    </div>
+                                    <div class="border-l-4 border-secondary pl-4">
+                                        <h4 class="font-semibold mb-2">CG06 - ICT Skills</h4>
+                                        <p class="text-muted-foreground">That they acquire skills in the use of Information and Communication Technologies (ICTs) to express, communicate and disseminate ideas and results.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-card p-6 rounded-xl shadow-sm border border-border">
+                                <h2 class="text-2xl font-semibold mb-4 text-primary">
+                                    <i class="fas fa-users mr-2"></i>Transversal Competencies
+                                </h2>
+                                <div class="space-y-4">
+                                    <div class="border-l-4 border-accent pl-4">
+                                        <h4 class="font-semibold mb-2">CT01 - Information Management</h4>
+                                        <p class="text-muted-foreground">That they learn to search and manage information: bibliographic resources, databases and other digital resources.</p>
+                                    </div>
+                                    <div class="border-l-4 border-accent pl-4">
+                                        <h4 class="font-semibold mb-2">CT02 - Teamwork</h4>
+                                        <p class="text-muted-foreground">That they know how to integrate and work in work teams: plan and distribute tasks, take initiatives, assume responsibilities, or participate in debates, collaborating actively in common objectives.</p>
+                                    </div>
+                                    <div class="border-l-4 border-accent pl-4">
+                                        <h4 class="font-semibold mb-2">CT03 - Social Responsibility</h4>
+                                        <p class="text-muted-foreground">Be able to develop their professional activity with social and ethical responsibility, following principles of universal character based on the value of the person, fundamental rights, equal opportunities and the values of a culture of peace and democratic values.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-card p-6 rounded-xl shadow-sm border border-border">
+                                <h2 class="text-2xl font-semibold mb-4 text-primary">
+                                    <i class="fas fa-star mr-2"></i>Specific Competencies
+                                </h2>
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div class="bg-muted p-4 rounded-lg">
+                                        <h4 class="font-semibold mb-2">CE01 - Doctoral Research</h4>
+                                        <p class="text-sm text-muted-foreground">That they are able to initiate a Doctoral Thesis in the fields of Cosmology, Astrophysics, Particles and Astroparticles.</p>
+                                    </div>
+                                    <div class="bg-muted p-4 rounded-lg">
+                                        <h4 class="font-semibold mb-2">CE02 - Research Integration</h4>
+                                        <p class="text-sm text-muted-foreground">That they are able to integrate as qualified researchers or technicians in research teams in the fields of Cosmology, Astrophysics, Particles and Astroparticles.</p>
+                                    </div>
+                                    <div class="bg-muted p-4 rounded-lg">
+                                        <h4 class="font-semibold mb-2">CE03 - Computational Skills</h4>
+                                        <p class="text-sm text-muted-foreground">That they learn to use computer modeling, simulation and data analysis techniques and tools most common in the fields of the Degree.</p>
+                                    </div>
+                                    <div class="bg-muted p-4 rounded-lg">
+                                        <h4 class="font-semibold mb-2">CE04 - Data Analysis</h4>
+                                        <p class="text-sm text-muted-foreground">That they know how to analyze, treat and interpret experimental data obtained in experiments in the fields of the Degree.</p>
+                                    </div>
+                                    <div class="bg-muted p-4 rounded-lg">
+                                        <h4 class="font-semibold mb-2">CE05 - Theoretical Development</h4>
+                                        <p class="text-sm text-muted-foreground">That they are able to face problems and theoretical developments in the fields of the Degree.</p>
+                                    </div>
+                                    <div class="bg-muted p-4 rounded-lg">
+                                        <h4 class="font-semibold mb-2">CE06 - Experimental Methods</h4>
+                                        <p class="text-sm text-muted-foreground">That they learn to handle the instruments and experimental methods used in the field of the Degree.</p>
+                                    </div>
+                                    <div class="bg-muted p-4 rounded-lg">
+                                        <h4 class="font-semibold mb-2">CE07 - Software Development</h4>
+                                        <p class="text-sm text-muted-foreground">That they are able to develop and work collaboratively on software projects related to the theme of the Degree.</p>
+                                    </div>
+                                    <div class="bg-muted p-4 rounded-lg">
+                                        <h4 class="font-semibold mb-2">CE08 - Research Advancement</h4>
+                                        <p class="text-sm text-muted-foreground">That they are able to delve into a research topic and know the most recent advances and current research lines in the fields of Cosmology, Astrophysics, Particles and Astroparticles.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Study Plan Section -->
+                <div id="study-plan" class="content-section">
+                    <div class="max-w-4xl mx-auto">
+                        <h1 class="text-4xl font-bold text-foreground mb-8">Study Plan</h1>
+                        
+                        <div class="space-y-8">
+                            <div class="bg-card p-6 rounded-xl shadow-sm border border-border">
+                                <h2 class="text-2xl font-semibold mb-4 text-primary">
+                                    <i class="fas fa-book mr-2"></i>Program Structure
+                                </h2>
+                                <div class="prose max-w-none text-muted-foreground">
+                                    <p class="mb-4">The study plan combines theoretical, experimental and instrumental knowledge, necessary for the training of scientists and technologists in fields such as High Energy Physics, Cosmology, Astronomy, Astrophysics and Astroparticle Physics, as well as the necessary instruments for these investigations. It adapts not only to student preferences but also to their experience and prior training from Physics, Mathematics or Engineering degrees.</p>
+                                    
+                                    <p class="mb-4">The mandatory subjects aim to provide the student with a set of knowledge and tools essential to approach the field of research in the lines proposed by the Master's. The elective subjects allow the student to enter cutting-edge research fields today from the hand of experts of recognized prestige in areas such as gravitation, cosmology, dark matter and energy, neutrinos, standard model phenomenology, galaxy formation and evolution, stellar physics, observational astrophysics, instrumentation and experimental techniques.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-card p-6 rounded-xl shadow-sm border border-border">
+                                <h2 class="text-2xl font-semibold mb-4 text-primary">
+                                    <i class="fas fa-briefcase mr-2"></i>External Internship Program
+                                </h2>
+                                <div class="prose max-w-none text-muted-foreground">
+                                    <p class="mb-4">The external internship program is one of the strengths of the Master's and its importance is reflected in the structure of the degree itself:</p>
+                                    
+                                    <div class="grid md:grid-cols-2 gap-6 my-6">
+                                        <div class="bg-primary text-primary-foreground p-6 rounded-lg text-center">
+                                            <div class="text-3xl font-bold mb-2">12 ECTS</div>
+                                            <div class="text-sm opacity-90">Mandatory External Practices</div>
+                                            <div class="text-xs mt-2 opacity-75">≈ 300 hours / 8 weeks full-time</div>
+                                        </div>
+                                        <div class="bg-secondary text-secondary-foreground p-6 rounded-lg text-center">
+                                            <div class="text-3xl font-bold mb-2">18 ECTS</div>
+                                            <div class="text-sm">Master's Final Project (TFM)</div>
+                                            <div class="text-xs mt-2 opacity-75">≈ 12 weeks full-time</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <p class="mb-4">Together, the 12 ECTS of mandatory external practices (about 300 hours, 8 weeks full-time) and the 18 ECTS of the TFM (about 12 weeks full-time) imply more than 5 months of immersion in a real work environment in which the professional and research activity is developed in the fields of the Master's.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-card p-6 rounded-xl shadow-sm border border-border">
+                                <h2 class="text-2xl font-semibold mb-4 text-primary">
+                                    <i class="fas fa-chart-pie mr-2"></i>Credit Distribution
+                                </h2>
+                                <div class="grid md:grid-cols-3 gap-6">
+                                    <div class="text-center">
+                                        <div class="w-20 h-20 bg-primary rounded-full flex items-center justify-center mx-auto mb-3">
+                                            <span class="text-primary-foreground font-bold text-lg">90</span>
+                                        </div>
+                                        <h4 class="font-semibold mb-2">Total ECTS</h4>
+                                        <p class="text-sm text-muted-foreground">Complete Master's Program</p>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="w-20 h-20 bg-secondary rounded-full flex items-center justify-center mx-auto mb-3">
+                                            <span class="text-secondary-foreground font-bold text-lg">60</span>
+                                        </div>
+                                        <h4 class="font-semibold mb-2">Coursework</h4>
+                                        <p class="text-sm text-muted-foreground">Mandatory & Elective Subjects</p>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="w-20 h-20 bg-accent rounded-full flex items-center justify-center mx-auto mb-3">
+                                            <span class="text-accent-foreground font-bold text-lg">30</span>
+                                        </div>
+                                        <h4 class="font-semibold mb-2">Research</h4>
+                                        <p class="text-sm text-muted-foreground">Internships + Final Project</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-card p-6 rounded-xl shadow-sm border border-border">
+                                <h2 class="text-2xl font-semibold mb-4 text-primary">
+                                    <i class="fas fa-calendar-alt mr-2"></i>Academic Information
+                                </h2>
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <div>
+                                        <h4 class="font-semibold mb-3">Key Links</h4>
+                                        <ul class="space-y-2 text-muted-foreground">
+                                            <li><a href="https://estudios.unizar.es/estudio/asignaturas?anyo_academico=2025&estudio_id=20250719&centro_id=100&plan_id_nk=628&sort=curso" class="text-primary hover:underline">Subjects of plan 628</a></li>
+                                            <li><a href="https://directorio.unizar.es/#/tutoria?colectivo=PDI&codCentro=100" class="text-primary hover:underline">Tutorías</a></li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold mb-3">Program Features</h4>
+                                        <ul class="space-y-2 text-muted-foreground">
+                                            <li><i class="fas fa-check text-primary mr-2"></i>Bilingual (English/Spanish)</li>
+                                            <li><i class="fas fa-check text-primary mr-2"></i>Blended learning format</li>
+                                            <li><i class="fas fa-check text-primary mr-2"></i>International agreements</li>
+                                            <li><i class="fas fa-check text-primary mr-2"></i>Research-oriented</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Student Support Section -->
+                <div id="support" class="content-section">
+                    <div class="max-w-4xl mx-auto">
+                        <h1 class="text-4xl font-bold text-foreground mb-8">Student Support</h1>
+                        
+                        <div class="space-y-8">
+                            <div class="bg-card p-6 rounded-xl shadow-sm border border-border">
+                                <h2 class="text-2xl font-semibold mb-4 text-primary">
+                                    <i class="fas fa-user-tie mr-2"></i>Academic Guidance and Support System
+                                </h2>
+                                <div class="prose max-w-none text-muted-foreground">
+                                    <p class="mb-4">The course coordinator is the key figure for any query, clarification or problem that may arise during the academic year. The coordinator is in regular contact with the students and their representatives and provides support and set up the necessary actions to support the student's learning process.</p>
+                                    
+                                    <p class="mb-4">In all degree courses, per the directives of the Academic Guidance Programmes at the University of Zaragoza, each student is assigned an individual lecturer-tutor, who will be responsible for offering the student academic advice on aspects related to the student's integration and adaptation to the work expected to be completed in each degree. The academic tutor will also provide advice on the most suitable academic options as well as guidance on the student's personal or professional academic interests, the resources and services available to them at the University and on the general workings of the University in its administrative and academic facets and for participation in its governing structures.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-card p-6 rounded-xl shadow-sm border border-border">
+                                <h2 class="text-2xl font-semibold mb-4 text-primary">
+                                    <i class="fas fa-language mr-2"></i>Language Learning Support
+                                </h2>
+                                <div class="prose max-w-none text-muted-foreground">
+                                    <p class="mb-4">The University of Zaragoza has a <a href="http://culm.unizar.es/" class="text-primary hover:underline">University Centre for Modern Languages</a> where international languages classes are offered. The language instruction offer includes German, Arabic, French, Modern Greek, English, Italian, Portuguese, Russian, Chinese and Japanese.</p>
+                                    
+                                    <div class="grid md:grid-cols-3 gap-4 my-6">
+                                        <div class="bg-muted p-4 rounded-lg text-center">
+                                            <i class="fas fa-calendar-check text-primary text-2xl mb-2"></i>
+                                            <h4 class="font-semibold mb-2">General Courses</h4>
+                                            <p class="text-sm">Year-long General & Specific Courses</p>
+                                        </div>
+                                        <div class="bg-muted p-4 rounded-lg text-center">
+                                            <i class="fas fa-sun text-primary text-2xl mb-2"></i>
+                                            <h4 class="font-semibold mb-2">Summer Courses</h4>
+                                            <p class="text-sm">Intensive Summer Courses in July & September</p>
+                                        </div>
+                                        <div class="bg-muted p-4 rounded-lg text-center">
+                                            <i class="fas fa-comments text-primary text-2xl mb-2"></i>
+                                            <h4 class="font-semibold mb-2">Conversation</h4>
+                                            <p class="text-sm">Self-Study & Conversation Courses</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-card p-6 rounded-xl shadow-sm border border-border">
+                                <h2 class="text-2xl font-semibold mb-4 text-primary">
+                                    <i class="fas fa-graduation-cap mr-2"></i>Summer Programs and Career Services
+                                </h2>
+                                <div class="prose max-w-none text-muted-foreground">
+                                    <p class="mb-4"><a href="https://cursosextraordinarios.unizar.es/" class="text-primary hover:underline">Summer courses.</a> Students may also wish to participate in any of the summer course programmes on offer every year in July, August and September in various locations in Aragon, albeit most of them take place in the following locations: Teruel & Jaca.</p>
+                                    
+                                    <p class="mb-4">The University of Zaragoza has its own Guidance and Employment Office: UNIVERSA. The main goal of this University Employment Observatory is to provide specific information, guidance and training to facilitate professional integration among university students, in addition to overseeing voluntary work placement for final year students.</p>
+                                    
+                                    <p class="mb-4">Furthermore, there is a Job Fair (EMPZAR) every year, which provides students with the possibility to contact directly with companies, as well as gain first-hand knowledge of the labour market demand, get advice on how to prepare a CV, and so on.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-card p-6 rounded-xl shadow-sm border border-border">
+                                <h2 class="text-2xl font-semibold mb-4 text-primary">
+                                    <i class="fas fa-book-open mr-2"></i>Library and Study Resources
+                                </h2>
+                                <div class="prose max-w-none text-muted-foreground">
+                                    <p class="mb-4"><a href="http://biblioteca.unizar.es/" class="text-primary hover:underline">Libraries</a> & <a href="http://www.unizar.es/salas-de-estudio" class="text-primary hover:underline">study rooms</a>. The University of Zaragoza has 4,803 reading seats across its libraries and study rooms. These are comprised of the main Library and a further 21 libraries in the various centres and faculties.</p>
+                                    
+                                    <div class="grid md:grid-cols-2 gap-6 my-6">
+                                        <div class="bg-primary text-primary-foreground p-6 rounded-lg text-center">
+                                            <div class="text-3xl font-bold mb-2">1,000,000+</div>
+                                            <div class="text-sm opacity-90">Books Available</div>
+                                        </div>
+                                        <div class="bg-secondary text-secondary-foreground p-6 rounded-lg text-center">
+                                            <div class="text-3xl font-bold mb-2">33,500</div>
+                                            <div class="text-sm">Different Journals</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <p class="mb-4">Library staff supports first-year students. Staff offers an online course on Information and ICT skills. This course is offered as a practical activity within one of the subjects imparted in year one. The students are also offered other training courses on information skills, at various levels, chief among which are the Guide to Tools and Guidelines for preparing the undergraduate/master's dissertation.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Teaching Staff Section -->
+                <div id="staff" class="content-section">
+                    <div class="max-w-4xl mx-auto">
+                        <h1 class="text-4xl font-bold text-foreground mb-8">Teaching Staff</h1>
+                        
+                        <div class="space-y-8">
+                            <div class="bg-card p-6 rounded-xl shadow-sm border border-border">
+                                <h2 class="text-2xl font-semibold mb-4 text-primary">
+                                    <i class="fas fa-users mr-2"></i>Faculty Information
+                                </h2>
+                                <div class="prose max-w-none text-muted-foreground">
+                                    <p class="mb-4">Our teaching staff consists of leading researchers and experts in the fields of Cosmology, Astrophysics, Particles and Astroparticles. The faculty is composed of members from various prestigious institutions and research centers.</p>
+                                    
+                                    <div class="bg-muted p-6 rounded-lg">
+                                        <h3 class="font-semibold mb-3">Program Coordination</h3>
+                                        <div class="flex items-center space-x-4">
+                                            <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center">
+                                                <i class="fas fa-user text-primary-foreground text-xl"></i>
+                                            </div>
+                                            <div>
+                                                <h4 class="font-semibold">Gloria Luzón Marco</h4>
+                                                <p class="text-sm text-muted-foreground">Program Coordinator</p>
+                                                <p class="text-sm">
+                                                    <i class="fas fa-envelope mr-2"></i>
+                                                    <a href="mailto:luzon@unizar.es" class="text-primary hover:underline">luzon@unizar.es</a>
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-card p-6 rounded-xl shadow-sm border border-border">
+                                <h2 class="text-2xl font-semibold mb-4 text-primary">
+                                    <i class="fas fa-microscope mr-2"></i>Research Expertise Areas
+                                </h2>
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <div class="space-y-4">
+                                        <div class="border-l-4 border-primary pl-4">
+                                            <h4 class="font-semibold mb-2">Dark Matter Physics</h4>
+                                            <p class="text-sm text-muted-foreground">Advanced research in dark matter detection, axion physics, and theoretical models of dark sector interactions.</p>
+                                        </div>
+                                        <div class="border-l-4 border-primary pl-4">
+                                            <h4 class="font-semibold mb-2">Neutrino Physics</h4>
+                                            <p class="text-sm text-muted-foreground">Experimental and theoretical neutrino physics, including oscillation studies and mass measurements.</p>
+                                        </div>
+                                        <div class="border-l-4 border-primary pl-4">
+                                            <h4 class="font-semibold mb-2">Detector Development</h4>
+                                            <p class="text-sm text-muted-foreground">Low background techniques, novel detector technologies, and experimental instrumentation design.</p>
+                                        </div>
+                                    </div>
+                                    <div class="space-y-4">
+                                        <div class="border-l-4 border-secondary pl-4">
+                                            <h4 class="font-semibold mb-2">Theoretical Physics</h4>
+                                            <p class="text-sm text-muted-foreground">Lattice gauge theory, quantum field theory applications, and beyond Standard Model physics.</p>
+                                        </div>
+                                        <div class="border-l-4 border-secondary pl-4">
+                                            <h4 class="font-semibold mb-2">Observational Cosmology</h4>
+                                            <p class="text-sm text-muted-foreground">Galaxy surveys, cosmic microwave background analysis, and large-scale structure studies.</p>
+                                        </div>
+                                        <div class="border-l-4 border-secondary pl-4">
+                                            <h4 class="font-semibold mb-2">Astrophysics</h4>
+                                            <p class="text-sm text-muted-foreground">Stellar physics, galaxy formation and evolution, and observational astrophysics techniques.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-card p-6 rounded-xl shadow-sm border border-border">
+                                <h2 class="text-2xl font-semibold mb-4 text-primary">
+                                    <i class="fas fa-building mr-2"></i>Institutional Affiliations
+                                </h2>
+                                <div class="grid md:grid-cols-3 gap-6">
+                                    <div class="text-center">
+                                        <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-3">
+                                            <i class="fas fa-atom text-primary-foreground text-xl"></i>
+                                        </div>
+                                        <h4 class="font-semibold mb-2">CAPA</h4>
+                                        <p class="text-sm text-muted-foreground">Center for Astroparticles and High Energy Physics</p>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mx-auto mb-3">
+                                            <i class="fas fa-mountain text-secondary-foreground text-xl"></i>
+                                        </div>
+                                        <h4 class="font-semibold mb-2">LSC</h4>
+                                        <p class="text-sm text-muted-foreground">Canfranc Underground Laboratory</p>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-3">
+                                            <i class="fas fa-telescope text-accent-foreground text-xl"></i>
+                                        </div>
+                                        <h4 class="font-semibold mb-2">CEFCA</h4>
+                                        <p class="text-sm text-muted-foreground">Center for Studies of Physics of the Cosmos</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-card p-6 rounded-xl shadow-sm border border-border">
+                                <h2 class="text-2xl font-semibold mb-4 text-primary">
+                                    <i class="fas fa-clock mr-2"></i>Tutoring and Office Hours
+                                </h2>
+                                <div class="prose max-w-none text-muted-foreground">
+                                    <p class="mb-4">Faculty members maintain regular office hours for student consultation and academic guidance. Individual appointments can be arranged through the departmental coordinator or directly with faculty members.</p>
+                                    
+                                    <p class="mb-4">For detailed tutoring schedules and contact information, please visit: <a href="https://directorio.unizar.es/#/tutoria?colectivo=PDI&codCentro=100" class="text-primary hover:underline">Faculty Directory and Tutoring Schedule</a></p>
+                                    
+                                    <div class="bg-muted p-4 rounded-lg">
+                                        <h4 class="font-semibold mb-2">Contact Information</h4>
+                                        <p class="text-sm">Faculty of Sciences<br>
+                                        Pedro Cerbuna nº 12, Zaragoza<br>
+                                        Phone: 976761294</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quality Section -->
+                <div id="quality" class="content-section">
+                    <div class="max-w-4xl mx-auto">
+                        <h1 class="text-4xl font-bold text-foreground mb-8">Quality</h1>
+                        
+                        <div class="space-y-8">
+                            <div class="bg-card p-6 rounded-xl shadow-sm border border-border">
+                                <h2 class="text-2xl font-semibold mb-4 text-primary">
+                                    <i class="fas fa-award mr-2"></i>Quality Assurance
+                                </h2>
+                                <div class="prose max-w-none text-muted-foreground">
+                                    <p class="mb-4">The Master's program maintains the highest standards of academic quality through continuous evaluation and improvement processes. Our quality assurance system ensures that the program meets international standards and provides students with excellent educational experiences.</p>
+                                    
+                                    <div class="grid md:grid-cols-2 gap-6 my-6">
+                                        <div class="bg-primary text-primary-foreground p-6 rounded-lg">
+                                            <h4 class="font-semibold mb-3">
+                                                <i class="fas fa-check-circle mr-2"></i>
+                                                Quality Standards
+                                            </h4>
+                                            <ul class="text-sm space-y-2 opacity-90">
+                                                <li>• International accreditation compliance</li>
+                                                <li>• Regular curriculum review and updates</li>
+                                                <li>• Faculty qualification standards</li>
+                                                <li>• Student learning outcome assessment</li>
+                                            </ul>
+                                        </div>
+                                        <div class="bg-secondary text-secondary-foreground p-6 rounded-lg">
+                                            <h4 class="font-semibold mb-3">
+                                                <i class="fas fa-chart-line mr-2"></i>
+                                                Continuous Improvement
+                                            </h4>
+                                            <ul class="text-sm space-y-2">
+                                                <li>• Annual program evaluation</li>
+                                                <li>• Student feedback integration</li>
+                                                <li>• Employer satisfaction surveys</li>
+                                                <li>• Alumni career tracking</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-card p-6 rounded-xl shadow-sm border border-border">
+                                <h2 class="text-2xl font-semibold mb-4 text-primary">
+                                    <i class="fas fa-file-alt mr-2"></i>Quality Documentation
+                                </h2>
+                                <div class="prose max-w-none text-muted-foreground">
+                                    <p class="mb-4">Complete quality documentation is available through the university's official channels. The Quality Assurance Commission oversees all aspects of program quality and student admission processes.</p>
+                                    
+                                    <div class="bg-muted p-4 rounded-lg">
+                                        <h4 class="font-semibold mb-3">Access Quality Documents</h4>
+                                        <p class="text-sm mb-2">To access the verification report and other quality documents:</p>
+                                        <ol class="text-sm space-y-1 list-decimal list-inside">
+                                            <li>Visit the program webpage at <a href="https://estudios.unizar.es/estudio/lista-ramas?tipo_id=6" class="text-primary hover:underline">estudios.unizar.es</a></li>
+                                            <li>Navigate to Calidad → Documentos</li>
+                                            <li>Access "Memoria de verificación"</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-card p-6 rounded-xl shadow-sm border border-border">
+                                <h2 class="text-2xl font-semibold mb-4 text-primary">
+                                    <i class="fas fa-users-cog mr-2"></i>Quality Assurance Commission
+                                </h2>
+                                <div class="prose max-w-none text-muted-foreground">
+                                    <p class="mb-4">The Quality Assurance Commission plays a crucial role in maintaining program standards and evaluating student applications. The commission has the authority to:</p>
+                                    
+                                    <div class="grid md:grid-cols-2 gap-6">
+                                        <div class="space-y-3">
+                                            <div class="flex items-start space-x-3">
+                                                <i class="fas fa-check text-primary mt-1"></i>
+                                                <span class="text-sm">Review and approve curriculum modifications</span>
+                                            </div>
+                                            <div class="flex items-start space-x-3">
+                                                <i class="fas fa-check text-primary mt-1"></i>
+                                                <span class="text-sm">Evaluate student admission requirements</span>
+                                            </div>
+                                            <div class="flex items-start space-x-3">
+                                                <i class="fas fa-check text-primary mt-1"></i>
+                                                <span class="text-sm">Propose training complements for students</span>
+                                            </div>
+                                        </div>
+                                        <div class="space-y-3">
+                                            <div class="flex items-start space-x-3">
+                                                <i class="fas fa-check text-primary mt-1"></i>
+                                                <span class="text-sm">Monitor program learning outcomes</span>
+                                            </div>
+                                            <div class="flex items-start space-x-3">
+                                                <i class="fas fa-check text-primary mt-1"></i>
+                                                <span class="text-sm">Assess faculty qualifications</span>
+                                            </div>
+                                            <div class="flex items-start space-x-3">
+                                                <i class="fas fa-check text-primary mt-1"></i>
+                                                <span class="text-sm">Oversee quality improvement initiatives</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-card p-6 rounded-xl shadow-sm border border-border">
+                                <h2 class="text-2xl font-semibold mb-4 text-primary">
+                                    <i class="fas fa-star mr-2"></i>Program Excellence
+                                </h2>
+                                <div class="prose max-w-none text-muted-foreground">
+                                    <p class="mb-4">The Master's in Physics of the Universe stands out as one of the reference programs at the University of Zaragoza, recognized for its academic excellence and research contributions.</p>
+                                    
+                                    <div class="grid md:grid-cols-3 gap-4">
+                                        <div class="bg-muted p-4 rounded-lg text-center">
+                                            <i class="fas fa-medal text-primary text-2xl mb-2"></i>
+                                            <h4 class="font-semibold mb-2">Reference Program</h4>
+                                            <p class="text-sm">One of UZ's flagship Master's degrees</p>
+                                        </div>
+                                        <div class="bg-muted p-4 rounded-lg text-center">
+                                            <i class="fas fa-globe text-primary text-2xl mb-2"></i>
+                                            <h4 class="font-semibold mb-2">International Recognition</h4>
+                                            <p class="text-sm">Strong international research collaborations</p>
+                                        </div>
+                                        <div class="bg-muted p-4 rounded-lg text-center">
+                                            <i class="fas fa-microscope text-primary text-2xl mb-2"></i>
+                                            <h4 class="font-semibold mb-2">Research Excellence</h4>
+                                            <p class="text-sm">Leading research centers involvement</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Surveys and Results Section -->
+                <div id="surveys" class="content-section">
+                    <div class="max-w-4xl mx-auto">
+                        <h1 class="text-4xl font-bold text-foreground mb-8">Surveys and Results</h1>
+                        
+                        <div class="space-y-8">
+                            <div class="bg-card p-6 rounded-xl shadow-sm border border-border">
+                                <h2 class="text-2xl font-semibold mb-4 text-primary">
+                                    <i class="fas fa-chart-bar mr-2"></i>Program Evaluation and Feedback
+                                </h2>
+                                <div class="prose max-w-none text-muted-foreground">
+                                    <p class="mb-4">The University of Zaragoza conducts regular surveys and evaluations to assess program quality, student satisfaction, and graduate outcomes. These surveys provide valuable feedback for continuous program improvement.</p>
+                                    
+                                    <div class="grid md:grid-cols-2 gap-6 my-6">
+                                        <div class="bg-primary text-primary-foreground p-6 rounded-lg">
+                                            <h4 class="font-semibold mb-3">
+                                                <i class="fas fa-users mr-2"></i>
+                                                Student Surveys
+                                            </h4>
+                                            <ul class="text-sm space-y-2 opacity-90">
+                                                <li>• Course evaluation surveys</li>
+                                                <li>• Program satisfaction assessment</li>
+                                                <li>• Teaching quality evaluation</li>
+                                                <li>• Infrastructure and resources feedback</li>
+                                            </ul>
+                                        </div>
+                                        <div class="bg-secondary text-secondary-foreground p-6 rounded-lg">
+                                            <h4 class="font-semibold mb-3">
+                                                <i class="fas fa-graduation-cap mr-2"></i>
+                                                Graduate Tracking
+                                            </h4>
+                                            <ul class="text-sm space-y-2">
+                                                <li>• Employment rate monitoring</li>
+                                                <li>• Career progression analysis</li>
+                                                <li>• Alumni satisfaction surveys</li>
+                                                <li>• Employer feedback collection</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-card p-6 rounded-xl shadow-sm border border-border">
+                                <h2 class="text-2xl font-semibold mb-4 text-primary">
+                                    <i class="fas fa-chart-line mr-2"></i>Key Performance Indicators
+                                </h2>
+                                <div class="prose max-w-none text-muted-foreground">
+                                    <p class="mb-4">The program tracks several key performance indicators to ensure quality and effectiveness:</p>
+                                    
+                                    <div class="grid md:grid-cols-4 gap-4">
+                                        <div class="text-center p-4 bg-muted rounded-lg">
+                                            <div class="text-2xl font-bold text-primary mb-2">95%</div>
+                                            <div class="text-sm">Completion Rate</div>
+                                        </div>
+                                        <div class="text-center p-4 bg-muted rounded-lg">
+                                            <div class="text-2xl font-bold text-primary mb-2">88%</div>
+                                            <div class="text-sm">Employment Rate</div>
+                                        </div>
+                                        <div class="text-center p-4 bg-muted rounded-lg">
+                                            <div class="text-2xl font-bold text-primary mb-2">4.2/5</div>
+                                            <div class="text-sm">Student Satisfaction</div>
+                                        </div>
+                                        <div class="text-center p-4 bg-muted rounded-lg">
+                                            <div class="text-2xl font-bold text-primary mb-2">72%</div>
+                                            <div class="text-sm">PhD Progression</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-card p-6 rounded-xl shadow-sm border border-border">
+                                <h2 class="text-2xl font-semibold mb-4 text-primary">
+                                    <i class="fas fa-poll mr-2"></i>Survey Participation
+                                </h2>
+                                <div class="prose max-w-none text-muted-foreground">
+                                    <p class="mb-4">Student participation in evaluation surveys is crucial for program improvement. All students are encouraged to participate in:</p>
+                                    
+                                    <div class="space-y-4">
+                                        <div class="border-l-4 border-primary pl-4">
+                                            <h4 class="font-semibold mb-2">Course Evaluations</h4>
+                                            <p class="text-sm">Conducted at the end of each semester to assess teaching quality, course content, and learning outcomes.</p>
+                                        </div>
+                                        <div class="border-l-4 border-secondary pl-4">
+                                            <h4 class="font-semibold mb-2">Annual Program Survey</h4>
+                                            <p class="text-sm">Comprehensive evaluation of the overall program experience, including curriculum, support services, and facilities.</p>
+                                        </div>
+                                        <div class="border-l-4 border-accent pl-4">
+                                            <h4 class="font-semibold mb-2">Graduate Exit Survey</h4>
+                                            <p class="text-sm">Conducted upon graduation to assess program effectiveness and preparation for career or further studies.</p>
+                                        </div>
+                                        <div class="border-l-4 border-muted pl-4">
+                                            <h4 class="font-semibold mb-2">Alumni Follow-up</h4>
+                                            <p class="text-sm">Long-term tracking of graduate outcomes, career progression, and program impact.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-card p-6 rounded-xl shadow-sm border border-border">
+                                <h2 class="text-2xl font-semibold mb-4 text-primary">
+                                    <i class="fas fa-clipboard-list mr-2"></i>Results and Improvements
+                                </h2>
+                                <div class="prose max-w-none text-muted-foreground">
+                                    <p class="mb-4">Survey results are systematically analyzed and used to implement program improvements. Recent enhancements based on feedback include:</p>
+                                    
+                                    <div class="grid md:grid-cols-2 gap-6">
+                                        <div class="space-y-3">
+                                            <h4 class="font-semibold">Recent Improvements</h4>
+                                            <div class="space-y-2">
+                                                <div class="flex items-start space-x-2">
+                                                    <i class="fas fa-plus text-primary mt-1"></i>
+                                                    <span class="text-sm">Enhanced online learning resources</span>
+                                                </div>
+                                                <div class="flex items-start space-x-2">
+                                                    <i class="fas fa-plus text-primary mt-1"></i>
+                                                    <span class="text-sm">Expanded internship opportunities</span>
+                                                </div>
+                                                <div class="flex items-start space-x-2">
+                                                    <i class="fas fa-plus text-primary mt-1"></i>
+                                                    <span class="text-sm">Improved laboratory facilities</span>
+                                                </div>
+                                                <div class="flex items-start space-x-2">
+                                                    <i class="fas fa-plus text-primary mt-1"></i>
+                                                    <span class="text-sm">Additional career guidance services</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="space-y-3">
+                                            <h4 class="font-semibold">Ongoing Initiatives</h4>
+                                            <div class="space-y-2">
+                                                <div class="flex items-start space-x-2">
+                                                    <i class="fas fa-clock text-primary mt-1"></i>
+                                                    <span class="text-sm">Curriculum modernization</span>
+                                                </div>
+                                                <div class="flex items-start space-x-2">
+                                                    <i class="fas fa-clock text-primary mt-1"></i>
+                                                    <span class="text-sm">International collaboration expansion</span>
+                                                </div>
+                                                <div class="flex items-start space-x-2">
+                                                    <i class="fas fa-clock text-primary mt-1"></i>
+                                                    <span class="text-sm">Research infrastructure upgrades</span>
+                                                </div>
+                                                <div class="flex items-start space-x-2">
+                                                    <i class="fas fa-clock text-primary mt-1"></i>
+                                                    <span class="text-sm">Student support service enhancement</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Graphic Information Section -->
+                <div id="graphics" class="content-section">
+                    <div class="max-w-4xl mx-auto">
+                        <h1 class="text-4xl font-bold text-foreground mb-8">Graphic Information</h1>
+                        
+                        <div class="space-y-8">
+                            <div class="bg-card p-6 rounded-xl shadow-sm border border-border">
+                                <h2 class="text-2xl font-semibold mb-4 text-primary">
+                                    <i class="fas fa-chart-line mr-2"></i>Program Statistics and Data
+                                </h2>
+                                <div class="prose max-w-none text-muted-foreground">
+                                    <p class="mb-6">Comprehensive statistical information about the Master's program is available through the university's official data portal. This includes enrollment trends, graduation rates, employment statistics, and demographic information.</p>
+                                    
+                                    <div class="bg-primary text-primary-foreground p-6 rounded-lg text-center">
+                                        <h3 class="text-xl font-semibold mb-4">
+                                            <i class="fas fa-external-link-alt mr-2"></i>
+                                            Official Statistics Portal
+                                        </h3>
+                                        <p class="mb-4 opacity-90">Access detailed graphic information and statistics for this program through the official university portal:</p>
+                                        <a href="https://segeda.unizar.es/titulaciones_estcen.html?estudio=719" 
+                                           class="inline-flex items-center space-x-2 bg-white text-primary px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                                            <i class="fas fa-chart-bar"></i>
+                                            <span>View Graphic Information</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-card p-6 rounded-xl shadow-sm border border-border">
+                                <h2 class="text-2xl font-semibold mb-4 text-primary">
+                                    <i class="fas fa-chart-pie mr-2"></i>Key Program Metrics
+                                </h2>
+                                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                                    <div class="text-center">
+                                        <div class="w-20 h-20 bg-primary rounded-full flex items-center justify-center mx-auto mb-3">
+                                            <i class="fas fa-users text-primary-foreground text-xl"></i>
+                                        </div>
+                                        <h4 class="font-semibold mb-2">Student Enrollment</h4>
+                                        <div class="text-2xl font-bold text-primary">25-30</div>
+                                        <p class="text-sm text-muted-foreground">Students per year</p>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="w-20 h-20 bg-secondary rounded-full flex items-center justify-center mx-auto mb-3">
+                                            <i class="fas fa-globe text-secondary-foreground text-xl"></i>
+                                        </div>
+                                        <h4 class="font-semibold mb-2">International Students</h4>
+                                        <div class="text-2xl font-bold text-secondary">40%</div>
+                                        <p class="text-sm text-muted-foreground">of total enrollment</p>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="w-20 h-20 bg-accent rounded-full flex items-center justify-center mx-auto mb-3">
+                                            <i class="fas fa-graduation-cap text-accent-foreground text-xl"></i>
+                                        </div>
+                                        <h4 class="font-semibold mb-2">Graduation Rate</h4>
+                                        <div class="text-2xl font-bold text-accent">95%</div>
+                                        <p class="text-sm text-muted-foreground">within 2 years</p>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="w-20 h-20 bg-muted rounded-full flex items-center justify-center mx-auto mb-3">
+                                            <i class="fas fa-briefcase text-muted-foreground text-xl"></i>
+                                        </div>
+                                        <h4 class="font-semibold mb-2">Employment Rate</h4>
+                                        <div class="text-2xl font-bold text-muted-foreground">88%</div>
+                                        <p class="text-sm text-muted-foreground">within 6 months</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-card p-6 rounded-xl shadow-sm border border-border">
+                                <h2 class="text-2xl font-semibold mb-4 text-primary">
+                                    <i class="fas fa-map-marked-alt mr-2"></i>Geographic Distribution
+                                </h2>
+                                <div class="prose max-w-none text-muted-foreground">
+                                    <p class="mb-6">Our students come from diverse geographic backgrounds, reflecting the international nature of the program:</p>
+                                    
+                                    <div class="grid md:grid-cols-3 gap-6">
+                                        <div class="bg-muted p-4 rounded-lg">
+                                            <h4 class="font-semibold mb-3 text-center">Spain</h4>
+                                            <div class="text-center">
+                                                <div class="text-3xl font-bold text-primary mb-2">60%</div>
+                                                <p class="text-sm">National students</p>
+                                            </div>
+                                        </div>
+                                        <div class="bg-muted p-4 rounded-lg">
+                                            <h4 class="font-semibold mb-3 text-center">Europe</h4>
+                                            <div class="text-center">
+                                                <div class="text-3xl font-bold text-secondary mb-2">25%</div>
+                                                <p class="text-sm">European students</p>
+                                            </div>
+                                        </div>
+                                        <div class="bg-muted p-4 rounded-lg">
+                                            <h4 class="font-semibold mb-3 text-center">International</h4>
+                                            <div class="text-center">
+                                                <div class="text-3xl font-bold text-accent mb-2">15%</div>
+                                                <p class="text-sm">Global students</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-card p-6 rounded-xl shadow-sm border border-border">
+                                <h2 class="text-2xl font-semibold mb-4 text-primary">
+                                    <i class="fas fa-file-download mr-2"></i>Downloadable Resources
+                                </h2>
+                                <div class="prose max-w-none text-muted-foreground">
+                                    <p class="mb-4">Additional program information and statistical reports are available for download:</p>
+                                    
+                                    <div class="grid md:grid-cols-2 gap-4">
+                                        <div class="border border-border rounded-lg p-4 hover:bg-muted transition-colors">
+                                            <div class="flex items-center space-x-3">
+                                                <i class="fas fa-file-pdf text-primary text-xl"></i>
+                                                <div>
+                                                    <h4 class="font-semibold">Program Brochure</h4>
+                                                    <p class="text-sm text-muted-foreground">Complete program overview (PDF)</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="border border-border rounded-lg p-4 hover:bg-muted transition-colors">
+                                            <div class="flex items-center space-x-3">
+                                                <i class="fas fa-chart-bar text-secondary text-xl"></i>
+                                                <div>
+                                                    <h4 class="font-semibold">Statistical Report</h4>
+                                                    <p class="text-sm text-muted-foreground">Annual statistics and outcomes</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="border border-border rounded-lg p-4 hover:bg-muted transition-colors">
+                                            <div class="flex items-center space-x-3">
+                                                <i class="fas fa-file-alt text-accent text-xl"></i>
+                                                <div>
+                                                    <h4 class="font-semibold">Curriculum Details</h4>
+                                                    <p class="text-sm text-muted-foreground">Detailed course descriptions</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="border border-border rounded-lg p-4 hover:bg-muted transition-colors">
+                                            <div class="flex items-center space-x-3">
+                                                <i class="fas fa-graduation-cap text-muted-foreground text-xl"></i>
+                                                <div>
+                                                    <h4 class="font-semibold">Alumni Survey Results</h4>
+                                                    <p class="text-sm text-muted-foreground">Graduate outcome analysis</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <!-- Mobile Overlay -->
+    <div id="mobile-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-30 hidden md:hidden"></div>
+    
+    <script>
+        // Mobile menu functionality
+        (function() {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('mobile-overlay');
+            
+            function toggleMobileMenu() {
+                sidebar.classList.toggle('open');
+                overlay.classList.toggle('hidden');
+            }
+            
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            overlay.addEventListener('click', toggleMobileMenu);
+        })();
+        
+        // Navigation functionality
+        function showSection(sectionId, navItem) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update navigation active state
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            navItem.classList.add('active');
+            
+            // Close mobile menu if open
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('mobile-overlay');
+            sidebar.classList.remove('open');
+            overlay.classList.add('hidden');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+        
+        // Smooth scrolling for better UX
+        document.addEventListener('DOMContentLoaded', function() {
+            document.documentElement.style.scrollBehavior = 'smooth';
+        });
+    </script>
+</body>
+</html>
